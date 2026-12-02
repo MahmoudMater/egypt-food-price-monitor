@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+# NOTE: data/raw is committed on purpose (raw is sacred, hashed in MANIFEST.csv)

@@ -1,0 +1,32 @@
+project: egypt_food_prices
+twist: null            # TODO: unique parameter given by the instructor
+paths:
+  raw: data/raw
+  interim: data/interim
+  rejected: data/rejected
+  final: data/final
+  reports: reports
+  figures: reports/figures
+  logs: logs/pipeline.log
+sources:
+  fao_fpmat_file: null     # TODO: path/URL of the exported FPMA file
+  worldbank_api: https://api.worldbank.org/v2/country/EGY/indicator
+  worldbank_indicators:
+    inflation: FP.CPI.TOTL.ZG
+    exchange_rate: PA.NUS.FCRF
+  wikipedia_url: https://en.wikipedia.org/wiki/Subdivisions_of_Egypt
+date_window:
+  start: "2015-01"       # TODO: confirm
+  end: "2025-12"
+http:
+  timeout_s: 20
+  max_retries: 5
+  backoff_s: 2
+  per_page: 100
+scraper:
+  user_agent: "DW-course-bot/1.0 (contact: TODO@email)"
+  delay_s: 1.5
+  cache_dir: data/raw/wiki_cache
+thresholds:
+  fuzzy_governorate_score: 85   # TODO: tune from reviewed sample
+  outlier_iqr_k: 3.0
